@@ -34,7 +34,7 @@ canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
 </style>
 </head>
 <body>
-<div class="modes glass" id="modes"><button aria-pressed="true">1 · Default</button><button>2 · Large</button><button>3 · Close-up</button></div>
+<div class="modes glass" id="modes"><button aria-pressed="true">1 · Default</button><button>2 · Large</button><button>3 · Close-up</button><span style="width:1px;background:rgba(255,255,255,.15);margin:4px 4px"></span><button id="hudB">HUD</button></div>
 <section class="block">
   <div class="head">
     <h2>Missions we power</h2>
@@ -62,7 +62,7 @@ const hash=(x,y)=>{const s=S(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)}
 const vnoise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
  return lerp(lerp(hash(xi,yi),hash(xi+1,yi),u),lerp(hash(xi,yi+1),hash(xi+1,yi+1),u),v)};
 function height(la,lo){const i=cell(la,lo);if(!land[i])return -1;
- const d=Math.pow(clamp(dist[i]/22,0,1),.6),n=vnoise(lo/9,la/9)*.6+vnoise(lo/3,la/3)*.4;return clamp(d*.55+n*.6-.15,0,1)}
+ const d=clamp(dist[i]/14,0,1),sm=d*d*(3-2*d);return sm*(.45+.55*vnoise(lo/16,la/16))}
 // ---------- missions ----------
 const M=[
  {tab:"Phoenix 2.1 and 2.2",label:"Phoenix 2.1 · LEO",orb:{r:1.5,tilt:.34,rot:-PI/4},yaw:-.2,fx:"reentry"},
@@ -77,20 +77,28 @@ const off=document.createElement("canvas"),octx=off.getContext("2d"),fld=documen
 const pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),pillP=document.getElementById("pillP");
 let W,H,dpr,R,cx,cy,dots,phase="";
 // Fibonacci sphere: even spacing, no hole at the poles
-function build(){const N=60000,a=new Float32Array(N*6),ga=PI*(3-Math.sqrt(5));
- for(let i=0;i<N;i++){const jd=Math.sqrt(4*PI/N)*.4;let y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=ga*i,x=C(th)*r,z=S(th)*r;x+=(hash(i,1)-.5)*jd;y+=(hash(i,2)-.5)*jd;z+=(hash(i,3)-.5)*jd;{const l=Math.hypot(x,y,z);x/=l;y/=l;z/=l}const la=Math.asin(y)*180/PI,lo=Math.atan2(x,z)*180/PI;
-  const h=height(la,lo);let shade=1;if(h>=0){const hn=height(la+.6,lo),he=height(la,lo+.6/Math.max(.2,C(la*PI/180)));shade=clamp(1+((hn<0?h:hn)-h)*3.2-((he<0?h:he)-h)*3.2,.45,1.5)}
-  a.set([x,y,z,h,shade,0],i*6)}dots=a}
-build();
-let mode=0,modeF=0,lay={R:0,cx:0,cy:0};
+let gridStep=0;
+function build(step){if(Math.abs(step-gridStep)<.01)return;gridStep=step;const a=[],d=.8,dr=d*PI/180,A=.03;
+ for(let la=-90;la<=90.0001;la+=step){const n=Math.max(1,Math.round(360*C(la*PI/180)/step)),sh=(Math.round((la+90)/step)%2)*.5;
+  for(let k=0;k<n;k++){const lo=-180+(k+sh)*360/n,f=la*PI/180,l=lo*PI/180,p=[C(f)*S(l),S(f),C(f)*C(l)],h=height(la,lo);
+   if(h<0){a.push(p[0],p[1],p[2],-1,p[0],p[1],p[2]);continue}
+   const g=q=>{const v=height(q[0],q[1]);return v<0?0:v},cf=Math.max(.15,C(f));
+   const dN=(g([la+d,lo])-g([la-d,lo]))/(2*dr),dE=(g([la,lo+d/cf])-g([la,lo-d/cf]))/(2*dr);
+   const e=[C(l),0,-S(l)],nv=[-S(f)*S(l),C(f),-S(f)*C(l)],K=.35;
+   let nn=[p[0]-K*(dE*e[0]+dN*nv[0]),p[1]-K*(dE*e[1]+dN*nv[1]),p[2]-K*(dE*e[2]+dN*nv[2])];const L=Math.hypot(...nn);nn=nn.map(q=>q/L);
+   a.push(p[0]*(1+A*h),p[1]*(1+A*h),p[2]*(1+A*h),h,nn[0],nn[1],nn[2])}}
+ dots=Float32Array.from(a)}
+const stepFor=r=>clamp(4.6*dpr/r*180/PI,.42,2);
+let mode=0,modeF=0,lay={R:0,cx:0,cy:0},Kcur=1,Kfrom=1,hud=false,hudA=0;const KM=[1,.6,.32];
 function layout(m){const s=Math.min(H/628,W/700);
  if(m===0)return{R:195*s,cx:W/2-32*s,cy:H/2-6*s};
  if(m===1){const r=Math.min(H*.44,W*.3);return{R:r,cx:W/2,cy:H/2}}
  const r=Math.max(W*.62,H*1.05);return{R:r,cx:W/2,cy:H*.42+r}}
-function resize(){dpr=Math.min(2,devicePixelRatio||1);W=media.clientWidth*dpr;H=media.clientHeight*dpr;cv.width=off.width=W;cv.height=off.height=H;fld.width=Math.ceil(W/3);fld.height=Math.ceil(H/3);lay=layout(mode)}
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=media.clientWidth*dpr;H=media.clientHeight*dpr;cv.width=W;cv.height=H;lay=layout(mode);gridStep=0;build(stepFor(lay.R))}
 new ResizeObserver(resize).observe(media);resize();
 let from=lay,to=lay,modeT=1;
-document.querySelectorAll("#modes button").forEach((b,i)=>b.onclick=()=>{mode=i;from={...lay};to=layout(i);modeT=0;document.querySelectorAll("#modes button").forEach((x,j)=>x.setAttribute("aria-pressed",j===i))});
+document.getElementById("hudB").onclick=e=>{hud=!hud;e.currentTarget.setAttribute("aria-pressed",hud)};
+document.querySelectorAll("#modes button:not(#hudB)").forEach((b,i)=>b.onclick=()=>{mode=i;from={...lay};to=layout(i);modeT=0;Kfrom=Kcur;build(stepFor(Math.max(to.R,from.R*.0+to.R)));document.querySelectorAll("#modes button:not(#hudB)").forEach((x,j)=>x.setAttribute("aria-pressed",j===i))});
 // ---------- state ----------
 let sel=0,yaw=M[0].yaw,pitch=.38,vy=0,drag=null,spin=0,switchT=0,mouse=null,canvasHov=-1,satScreen=[],hoverA=0,pres=M.map((_,i)=>i?0:1),pillPos=null;
 const tabs=document.getElementById("tabs");
@@ -106,7 +114,7 @@ cv.addEventListener("pointermove",e=>{mouse=pt(e);
 cv.addEventListener("pointerup",()=>{cv.classList.remove("drag");if(drag&&drag.moved<5&&canvasHov>=0)select(canvasHov);drag=null});
 cv.addEventListener("pointerleave",()=>{mouse=null;canvasHov=-1});
 // ---------- geometry ----------
-function orbitPt(o,th,r){r=r||o.r;const x=C(th)*r,z=S(th)*r,y1=-z*S(o.tilt),z1=z*C(o.tilt);return[x*C(o.rot)-y1*S(o.rot),x*S(o.rot)+y1*C(o.rot),z1]}
+function orbitPt(o,th,r){r=1+((r||o.r)-1)*Kcur;const x=C(th)*r,z=S(th)*r,y1=-z*S(o.tilt),z1=z*C(o.tilt);return[x*C(o.rot)-y1*S(o.rot),x*S(o.rot)+y1*C(o.rot),z1]}
 const occl=v=>v[2]<0&&v[0]*v[0]+v[1]*v[1]<1;
 const P=v=>[cx+v[0]*R,cy-v[1]*R];
 function earth(p){const a=spin+yaw,x=p[0]*C(a)+p[2]*S(a),z=-p[0]*S(a)+p[2]*C(a),cp=C(pitch*.5),sp=S(pitch*.5);return[x,p[1]*cp-z*sp,p[1]*sp+z*cp]}
@@ -120,37 +128,40 @@ function line(pts,alpha,opt){opt=opt||{};ctx.lineWidth=(opt.w||1)*dpr;ctx.lineCa
 function orbitLine(o,alpha,opt){const n=Math.max(120,Math.round(o.r*R/(4*dpr))),pts=[];for(let k=0;k<=n;k++)pts.push(orbitPt(o,k/n*TAU));
  line(pts,alpha,Object.assign({wf:q=>(C(q*TAU)+1)/2},opt))}
 // ---------- globe ----------
-const blobs=[[40,-20,1],[10,60,0],[-25,110,1],[55,150,0],[-5,-100,1],[25,20,0],[-40,-40,0],[65,-80,1]].map(([la,lo,l])=>({p:[C(la*PI/180)*S(lo*PI/180),S(la*PI/180),C(la*PI/180)*C(lo*PI/180)],l}));
-function drawField(t){// deep green shading with mottled light/dark patches, like the Figma sphere
- const fw=fld.width,fh=fld.height,k=1/3,X=cx*k,Y=cy*k,r=R*k;
- fctx.globalCompositeOperation="source-over";fctx.fillStyle="#000";fctx.fillRect(0,0,fw,fh);
- let g=fctx.createRadialGradient(X-r*.55,Y-r*.6,0,X-r*.3,Y-r*.35,r*1.6);
- g.addColorStop(0,"#c8ffe8");g.addColorStop(.2,"#74f0bd");g.addColorStop(.45,"#1c9a66");g.addColorStop(.72,"#0b5638");g.addColorStop(1,"#062a1c");
- fctx.fillStyle=g;fctx.fillRect(0,0,fw,fh);
- for(const b of blobs){const v=earth(b.p);if(v[2]<-.2)continue;const bx=X+v[0]*r,by=Y-v[1]*r,br=r*(.35+.1*S(t*.3+b.p[0]*5));
-  const bg=fctx.createRadialGradient(bx,by,0,bx,by,br);bg.addColorStop(0,b.l?"rgba(150,255,210,.35)":"rgba(0,10,6,.6)");bg.addColorStop(1,"rgba(0,0,0,0)");fctx.fillStyle=bg;fctx.fillRect(bx-br,by-br,br*2,br*2)}
- g=fctx.createLinearGradient(X-r*.5,Y-r*.7,X+r*.4,Y+r*.9);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.6,"rgba(0,0,0,.1)");g.addColorStop(1,"rgba(0,0,0,.5)");
- fctx.fillStyle=g;fctx.fillRect(0,0,fw,fh)}
-const NB=10;
+const PAL=["#03241a","#06392a","#0a5139","#0f6b4a","#16875c","#20a46f","#35c283","#58dc9c","#7deab3","#9ff3c9","#c2f9de","#dcfcec"],NP=PAL.length;
 function drawGlobe(t){
- drawField(t);
- const paths=[];for(let i=0;i<NB;i++)paths.push(new Path2D());
- const a=spin+yaw,ca=C(a),sa=S(a),cp=C(pitch*.5),sp=S(pitch*.5),sp0=R*Math.sqrt(4*PI/60000),base=sp0*.3;
- const vis=(W+H)/R; // skip work for points far outside the view (close-up mode)
- for(let i=0;i<dots.length;i+=6){const h=dots[i+3],lift=h>=0?1+.018*h:1,x0=dots[i]*lift,y0=dots[i+1]*lift,z0=dots[i+2]*lift;
-  const x=x0*ca+z0*sa,z1=-x0*sa+z0*ca,y=y0*cp-z1*sp,z=y0*sp+z1*cp;if(z<.02)continue;
-  const px=cx+x*R,py=cy-y*R;if(px<-10||py<-10||px>W+10||py>H+10)continue;
-  let al,s;if(h<0){al=.4*(.5+.5*z);s=base*.75}else{al=clamp(.8*dots[i+4]+.2*h,0,1)*(.6+.4*z);s=base*(.95+.75*h)*(.7+.3*dots[i+4])}
-  s*=.65+.35*z;const b=Math.min(NB-1,Math.floor(al*NB));paths[b].moveTo(px+s,py);paths[b].arc(px,py,s,0,TAU)}
- octx.setTransform(1,0,0,1,0,0);octx.globalCompositeOperation="source-over";octx.clearRect(0,0,W,H);octx.fillStyle="#fff";
- for(let l=0;l<NB;l++){octx.globalAlpha=(l+1)/NB;octx.fill(paths[l])}
- octx.globalAlpha=1;octx.globalCompositeOperation="source-in";octx.imageSmoothingEnabled=true;octx.drawImage(fld,0,0,W,H);
- ctx.globalAlpha=1;ctx.drawImage(off,0,0);
+ const paths=[];for(let i=0;i<NP+4;i++)paths.push(new Path2D());
+ const a=spin+yaw,ca=C(a),sa=S(a),cp=C(pitch*.5),sp=S(pitch*.5),spc=R*gridStep*PI/180;
+ const Lx=-.52,Ly=.58,Lz=.62;
+ for(let i=0;i<dots.length;i+=7){const x0=dots[i],y0=dots[i+1],z0=dots[i+2];
+  const x=x0*ca+z0*sa,z1=-x0*sa+z0*ca,y=y0*cp-z1*sp,z=y0*sp+z1*cp;if(z<.0)continue;
+  const px=cx+x*R,py=cy-y*R;if(px<-20||py<-20||px>W+20||py>H+20)continue;
+  const h=dots[i+3];
+  if(h<0){const s=spc*.16*(.5+.5*z),b=Math.min(3,Math.floor(z*4));paths[NP+b].moveTo(px+s,py);paths[NP+b].arc(px,py,s,0,TAU);continue}
+  const n0=dots[i+4],n1=dots[i+5],n2=dots[i+6],nx=n0*ca+n2*sa,nz1=-n0*sa+n2*ca,ny=n1*cp-nz1*sp,nz=n1*sp+nz1*cp;
+  const dif=Math.max(0,nx*Lx+ny*Ly+nz*Lz),v=clamp(.05+dif*.85+h*.12,0,1)*(.5+.5*z);
+  const s=spc*(.26+.12*h)*(.6+.4*z),b=Math.min(NP-1,Math.floor(v*NP));paths[b].moveTo(px+s,py);paths[b].arc(px,py,s,0,TAU)}
+ ctx.globalAlpha=1;for(let b=0;b<4;b++){ctx.globalAlpha=.3+.4*b/3;ctx.fillStyle="#0e4a37";ctx.fill(paths[NP+b])}
+ ctx.globalAlpha=1;for(let b=0;b<NP;b++){ctx.fillStyle=PAL[b];ctx.fill(paths[b])}
+ if(hudA>.01)drawHUD(t);
  if(mouse&&!drag){const mx=(mouse[0]-cx)/R,my=-(mouse[1]-cy)/R,r2=mx*mx+my*my;
   if(r2<1){hoverA=Math.min(1,hoverA+.06);const mz=Math.sqrt(1-r2),cp2=C(pitch*.5),sp2=S(pitch*.5),y0=my*cp2+mz*sp2,z1=-my*sp2+mz*cp2,lat=Math.asin(clamp(y0,-1,1)),lon=Math.atan2(mx,z1)-(spin+yaw);
    const A=[],B=[];for(let k=0;k<=180;k++){const f=k/180*TAU;A.push(earth([C(lat)*S(f+lon),S(lat),C(lat)*C(f+lon)]));B.push(earth([C(f)*S(lon),S(f),C(f)*C(lon)]))}
    for(const L of[A,B]){ctx.lineWidth=.8*dpr;ctx.strokeStyle="#fff";for(let k=1;k<L.length;k++){const p=L[k-1],q=L[k];if(p[2]<0||q[2]<0)continue;ctx.globalAlpha=.3*hoverA*q[2];const a1=P(p),b1=P(q);ctx.beginPath();ctx.moveTo(a1[0],a1[1]);ctx.lineTo(b1[0],b1[1]);ctx.stroke()}}}}
  else hoverA=0;ctx.globalAlpha=1}
+// HUD overlay: tick ring, rotating dashed arcs, bearings, rim light
+function drawHUD(t){const A=hudA;ctx.save();
+ let g=ctx.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.04);g.addColorStop(0,"rgba(90,255,190,0)");g.addColorStop(.8,`rgba(90,255,190,${.18*A})`);g.addColorStop(1,"rgba(90,255,190,0)");
+ ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.04,0,TAU);ctx.fill();
+ const r1=R*1.1,r2=R*1.17;ctx.strokeStyle="#fff";ctx.lineCap="round";
+ for(let k=0;k<120;k++){const a=k/120*TAU+t*.02,long=k%10===0,l=R*(long?.035:.014);ctx.globalAlpha=A*(long?.7:.3);ctx.lineWidth=dpr;
+  ctx.beginPath();ctx.moveTo(cx+C(a)*r1,cy+S(a)*r1);ctx.lineTo(cx+C(a)*(r1+l),cy+S(a)*(r1+l));ctx.stroke()}
+ ctx.lineWidth=1.2*dpr;ctx.setLineDash([R*.05,R*.03]);ctx.globalAlpha=.55*A;ctx.beginPath();ctx.arc(cx,cy,r2,-t*.06,-t*.06+PI*1.2);ctx.stroke();
+ ctx.setLineDash([2*dpr,6*dpr]);ctx.globalAlpha=.35*A;ctx.beginPath();ctx.arc(cx,cy,R*1.24,t*.04+2,t*.04+2+PI*.7);ctx.stroke();ctx.setLineDash([]);
+ for(let k=0;k<5;k++){const a=-t*.06+k*PI*.3;ctx.globalAlpha=A;ctx.fillStyle="#ffc46b";ctx.beginPath();ctx.arc(cx+C(a)*r2,cy+S(a)*r2,1.6*dpr,0,TAU);ctx.fill()}
+ ctx.font=`500 ${9*dpr}px "JetBrains Mono",monospace`;ctx.fillStyle="#fff";ctx.globalAlpha=.55*A;ctx.textAlign="center";ctx.textBaseline="middle";
+ for(let k=0;k<12;k++){const a=k/12*TAU+t*.02,rr=R*1.3;const x=cx+C(a)*rr,y=cy+S(a)*rr;if(x<0||y<0||x>W||y>H)continue;ctx.fillText(String(k*30).padStart(3,"0"),x,y)}
+ ctx.restore()}
 // ---------- per-mission scenes ----------
 function sat(i,v,act,cls){const p=P(v);if(occl(v)){if(i>=0)satScreen[i]=null;return null}if(i>=0)satScreen[i]=p;
  if(cls){ctx.globalAlpha=(act?.9:.35)*GA;ctx.strokeStyle="#fff";ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.arc(p[0],p[1],3.5*dpr,0,TAU);ctx.stroke();return p}
@@ -169,7 +180,7 @@ const FX={
   else{phase="Landing · logistics, biotech, materials";const q=(ph-.8)/.2;ringLine(land,.02+q*.12,1-q)}
   if(land[2]>0){const p=P(land);dot(p[0],p[1],1.6*dpr,.9,"#fff")}},
  moon(m,i,act,t){const o=m.orb;if(!act){sat(i,orbitPt(o,t*.2),act);return}
-  const mv=[clamp(W/H,1,2.2)*1.05,.95,.2],mp=P(mv),mr=R*.11;
+  const mv=[(W*.84-cx)/R,(cy-H*.2)/R,.3],mp=P(mv),mr=Math.min(W,H)*.045;
   for(let la=-75;la<=75;la+=15)for(let lo=0;lo<360;lo+=12){const a=la*PI/180,b=(lo+t*6)*PI/180,z=C(a)*C(b);if(z<0)continue;dot(mp[0]+C(a)*S(b)*mr,mp[1]-S(a)*mr,.8*dpr,.2+.6*z,"#fff")}
   const T=12,ph=(t%T)/T,turns=1.6,sp=q=>{const r=lerp(o.r,o.r*1.2,q),v=orbitPt(o,q*turns*TAU,r),bl=Math.max(0,(q-.7)/.3);return v.map((c,j)=>lerp(c,mv[j],ease(bl)))};
   const pts=[];for(let k=0;k<=200;k++)pts.push(sp(k/200));line(pts,.5,{w:1});
@@ -185,7 +196,8 @@ const FX={
 // ---------- loop ----------
 let prev=performance.now()/1e3;
 function frame(){const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;
- if(modeT<1){modeT=Math.min(1,modeT+dt/1.1);const e=ease(modeT);lay={R:lerp(from.R,to.R,e),cx:lerp(from.cx,to.cx,e),cy:lerp(from.cy,to.cy,e)}}
+ if(modeT<1){modeT=Math.min(1,modeT+dt/1.1);const e=ease(modeT);lay={R:lerp(from.R,to.R,e),cx:lerp(from.cx,to.cx,e),cy:lerp(from.cy,to.cy,e)};Kcur=lerp(Kfrom,KM[mode],e)}
+ hudA=lerp(hudA,hud?1:0,Math.min(1,dt*4));
  R=lay.R;cx=lay.cx;cy=lay.cy;
  spin+=dt*.045*(mouse?.15:1);
  if(!drag){yaw+=vy;vy*=.93;const target=M[sel].yaw-spin,d=((target-yaw+PI)%TAU+TAU)%TAU-PI;if(Math.abs(vy)<.001&&now-switchT<4)yaw+=d*.035}
