@@ -6,183 +6,97 @@
 <title>ISPTech — Missions we power</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
-section{max-width:1440px;margin:0 auto;padding:120px 120px 96px;position:relative;overflow:hidden}
-section:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:9px 9px;-webkit-mask:radial-gradient(ellipse 60% 55% at 50% 52%,#000 0%,transparent 75%);mask:radial-gradient(ellipse 60% 55% at 50% 52%,#000 0%,transparent 75%);pointer-events:none;opacity:.6}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:2}
-.eyebrow{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:16px}
-h2{font-weight:400;font-size:34px;line-height:1;letter-spacing:-.01em}
-.sub{max-width:445px;font-size:16px;line-height:22px;color:rgba(255,255,255,.75)}
-.stage{position:relative;height:640px;margin-top:40px;touch-action:pan-y}
+section{height:100vh;height:100svh;min-height:560px;max-width:1440px;margin:0 auto;padding:clamp(32px,11.6vh,120px) 120px;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+h2{font-weight:400;font-size:28px;line-height:34px;letter-spacing:-.01em}
+.sub{width:445px;font-size:16px;line-height:22px;color:rgba(255,255,255,.8)}
+.stage{position:relative;flex:1;min-height:0;margin-top:clamp(24px,5.3vh,55px);touch-action:pan-y}
 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-canvas.drag{cursor:grabbing}canvas.hov{cursor:pointer}
-.tag{position:absolute;left:0;top:0;pointer-events:none;padding:12px;font-size:11px;line-height:11px;background:rgba(24,24,24,.82);border:1px solid rgba(255,255,255,.08);border-radius:2px;white-space:nowrap;transform:translate(14px,-50%);transition:opacity .25s;backdrop-filter:blur(6px)}
-.tag.cls{color:rgba(255,255,255,.55)}
-.info{position:absolute;left:0;bottom:24px;width:300px;z-index:2;pointer-events:none}
-.info .k{font-size:11px;color:#6fffc4;margin-bottom:10px;display:flex;gap:10px}
-.info .k span:last-child{color:rgba(255,255,255,.4)}
-.info .n{font-size:22px;line-height:26px;margin-bottom:8px}
-.info .d{font-size:14px;line-height:20px;color:rgba(255,255,255,.6)}
-.info.cls .k{color:rgba(255,255,255,.5)}
-.info>*{transition:opacity .3s,transform .3s}.info.out>*{opacity:0;transform:translateY(6px)}
-.legend{position:absolute;right:0;bottom:24px;font-size:11px;color:rgba(255,255,255,.35);text-align:right;line-height:18px;z-index:2;pointer-events:none}
-.tabs{display:flex;gap:4px;padding:4px;margin-top:12px;position:relative;z-index:2;overflow-x:auto;scrollbar-width:none}
+canvas.drag{cursor:grabbing}
+.tag{position:absolute;left:0;top:0;pointer-events:none;padding:12px;font:400 11px/11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.02em;background:#1c1c1c;border-radius:2px;white-space:nowrap;transition:opacity .3s}
+.tabs{display:flex;gap:4px;padding:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1 1 0;min-width:180px;height:46px;border:0;border-radius:6px;background:transparent;color:rgba(255,255,255,.6);font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:background .25s,color .25s;position:relative;overflow:hidden}
-.tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tabs button{flex:1 1 0;min-width:150px;height:46px;border:0;border-radius:4px;background:transparent;color:rgba(255,255,255,.6);font:400 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:background .25s,color .25s}
+.tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{background:#fff;color:#000}
-.tabs button .bar{position:absolute;left:0;bottom:0;height:2px;background:#6fffc4;width:0}
-.tabs button[aria-selected=true] .bar{background:rgba(0,0,0,.2)}
-@media(max-width:900px){section{padding:72px 20px 56px}.head{flex-direction:column;gap:16px}h2{font-size:28px}.stage{height:520px;margin-top:16px}.info{left:0;right:0;bottom:0;width:auto}.stage{height:600px}.legend{display:none}.tabs button{min-width:150px}}
+@media(max-width:900px){section{padding:40px 20px}.head{flex-direction:column;gap:12px}.sub{width:auto}}
 </style>
 </head>
 <body>
-<section id="missions">
+<section>
   <div class="head">
-    <div><div class="eyebrow mono">06 — Missions</div><h2>Missions we power</h2></div>
+    <h2>Missions we power</h2>
     <p class="sub">All spacecraft currently contracted with ISPTech propulsion.</p>
   </div>
-  <div class="stage" id="stage">
-    <canvas id="c"></canvas>
-    <div class="tag mono" id="tag"></div>
-    <div class="legend mono">Drag to rotate<br>Orbits are illustrative</div>
-    <div class="info" id="info"><div class="k mono"><span id="iK"></span><span id="iT"></span></div><div class="n" id="iN"></div><div class="d" id="iD"></div></div>
-  </div>
+  <div class="stage" id="stage"><canvas id="c"></canvas><div class="tag" id="tag"></div></div>
   <div class="tabs" role="tablist" id="tabs"></div>
 </section>
 <script>
 const MASK="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AFb///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///+x/////76fAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gD/p////////AAAAAAAAAACxBwAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAA///uAf//////+AAAABrvwAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAeHznn/h////////4AAAABXsAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAEcIA5MfAI///////8AAAAAPFAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAABoCGc8X/AH///////4AAAAAAAAAAAAAB4AAAAB9+AAAAAAAAAAAAAAAAAAAAAD/wMzz8AAAP/////2AAAAAAAAAAAAD4AAAA////AAAB/oAAAAAAAAAAAAAACAwACAcAAAAP/////+AAAAAAAAAAAAMAAAAX///6AAAAAAAAAAAAAAAAAAAAP+Ac8+M/gAAD////+8AAAAAAAAAAAA4AAAH///+O+HAAHAAAAAAAAAAAAAAAf/+4/Y/94AAD////+wAAAAAAAAAAABwAHhH///////8AHwAAAAAwAAAAAAAAON/8E4//9AADf////gAAAAAAAAAAABwAPZ+///////4nv/gAAAAAAAH8gAAAAAP+A8f//8AA3///ogAAAAAABtgAAAAAfv/////////////8AAAAAB///+B/2H/+DnDxf8AAz////AAAAAAA//wAAAA8Pv//////////////9H8wAP////////QsDPzwD8AAf///wAAAAAAG///wIBe/3+/////////////////+AD////////+//fz4Y/wA7//4AAAAAAAD///+I////v//////////////////4EP///////////5gD/8A///gAAAAAAAf//5+P///8//////////////////7w/////////////qAD+QAP/wABr8AAAAf8f+D///////////////////////AwAf///////////zwx/AAP/wAAP8AAAB/4/+f//////////////////////4AMAf//////////+DBAbwAH/AAADAAAAN/j/////////////////////////+AAH///////////4AwgHQAD/AAAAAAAAf/H///////////////////////n/6AAP///////////wAA/AAAB+AAAAAAAB/+H//////////////////////jP+AAAH/9z////////gAA/wAAAMAAAAAACB//D7////////////////////+A/YAAAA/xAD///////gAA/wQAAAAAAAAAAB9/Ab///////////////////+ODgAAAAAB0AAX//////4AA/94AAAAAAAAAYA5+C///////////////////4AAHQAAAAABcAAP//////8AAf/+AAAAAAAAB8AA+i///////////////////wAAfgAAAAAMAAAC///////wAf/+AAAAAAAAAYAOeH///////////////////AAA/gAAAABQAAADf//////8Af//AAAAAAAAAcAPQH//////////////////8AAA/AAAAAEAAAAAP///////z///4AAAAAAADuAEDv//////////////////+AAA+AAAAAAAAAABP///////x///8AAAAAAAPHAf/////////////////////4AA8AAAAAAAAAAAn///////x///8AAAAAAAPPx//////////////////////6AA4AAAAAAAAAAAD///////////6AAAAAAAAPH//////////////////////6AAwAAAAAAAAAAAC///////////kAAAAAAAAQP//////////////////////zAAAAAAAAAAAAAABv////////+MMAAAAAAAAC///////////////////////7AAAAAAAAAAAAAAAL////////7wPgAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAP/////////gCgAAAAAAAD///////////////////////iAAAAAAAAAAAAAAAP/////////pAAAAAAAAAD/////vP////////////////BAAAAAAAAAAAAAAAP/////////+AAAAAAAAAB//v//GP///////////////+AAAAAAAAAAAAAAAAP////////8wAAAAAAAAAB//P/+EP///////////////8CAAAAAAAAAAAAAAAP////////wgAAAAAAAADj/jz/+AD///////////////4HgAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4Fw/4AA//////////////+ACAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/wAcP8PA//////////////8AAAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/gMHfV///////////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/IMCOH//////////////+ZwAMAAAAAAAAAAAAAAAH///////oAAAAAAAQAAH/AACGP//////////////8BwAMAAAAAAAAAAAAAAAH///////wAAAAAAAAAAH+AAYDH//////////////+g4AYAAAAAAAAAAAAAAAD///////wAAAAAAAAAAAgf+AABs//////////////g4D4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAAh/+AAAA//////////////A4fwAAAAAAAAAAAAAAAB///////gAAAAAAAAAAB//8AAAA//////////////Ah2AAAAAAAAAAAAAAAAAP/////+AAAAAAAAAAAD//+AAAB//////////////gjwAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAQH///4GAB//////////////gBAAAAAAAAAAAAAAAAAAG/////4AAAAAAAAAAAP///8PwD//////////////gCAAAAAAAAAAAAAAAAAACf////4AAAAAAAAAAAP////v////////////////gAAAAAAAAAAAAAAAAAAABv//xAYAAAAAAAAAAAP//////3//H///////////gAAAAAAAAAAAAAAAAAAAAv//AAYAAAAAAAAAAAf/////////H///////////wAAAAAAAAAAAAAAAAAAAB3/+AAcAAAAAAAAAAB///////8//h///////////gAAAAAAAAAAAAAAAAAAAAZ/+AAMAAAAAAAAAAD///////8//wH//////////AAAAAAAAAAAAAAAAAAAAAJ/+AAEAAAAAAAAAAH///////+f/wB/f////////AAAAAAAAAAAAAAAAAAAAAI/8AAAAAAAAAAAAAH///////+f/44Af///////8QAAAAAAAAAAAAAAAAAAAACf8AAAAAAAAAAAAAP///////+H//+AP///////4gAAAAAAAAAAAAAAAAAAAAAP8AAvAAAAAAAAAAP////////H///AD///////ggAAAAAAAAAAAAAAAAAAAAAH8AQBggAAAAAAAAf////////n//+ADf/4P//YAAAAAAAAAAAAAAAAAAAAAAAH+A4AYAAAAAAAAAP////////j//+AAf/4H/+IAAAAAAAAAAAAAAAgAAAAAAAH/B4ABwAAAAAAAAP////////h//8AAf/gD/8YAAAAAAAAAAAAAAAAAAAAAAAD/lwAD8AAAAAAAAP////////x//4AAf/AD/8QAAAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAP////////4//gAAf+AB/+AAwAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAP////////4f+AAAf8AD//AAwAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAf////////8/8AAAPwAAP/gAgAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf////////+fgAAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAf/////////eAAAAHwAAP/gAsAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAf/////////gBAAAHwAAM/gAKAAAAAAAAAAAAAAAAAAAAAAAADABIAAAAAAAAH/////////gIAAADwAAEfgALAAAAAAAAAAAAAAAAAAAAAAAADgPfIAAAAAAAH/////////34AAADwAAIPABIAAAAAAAAAAAAAAAAAAAAAAAAAyPf+AAAAAAAD//////////4AAADoAAIEACBAAAAAAAAAAAAAAAAAAAAAAAAA8///AAAAAAAB//////////wAAABIAAMAAEHAAAAAAAAAAAAAAAAAAAAAAAAAE///gAAAAAAB//////////wAAAAMAAEAAADgIAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAf/////////gAAAAMAADAAMDAAAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAP/B///////gAAAAAABDgAeAAAAAAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAACAA3//////AAAAAAAAxgA+AAAAAAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAD/////+AAAAAAAAZgB8BAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAD/////8AAAAAAAAMwH8AIAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAD/////wAAAAAAAAHQf8AIAAAAAAAAAAAAAAAAAAAAAAAAD////4AAAAAAAAAH/////gAAAAAAAAHgf8cIAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAH/////AAAAAAAAAD4f8ASgAAAAAAAAAAAAAAAAAAAAAAAH////+4AAAAAAAAH/////AAAAAAAAABwP50QwAAAAAAAAAAAAAAAAAAAAAAAH/////+AAAAAAAAD////+AAAAAAAAAB8P5wAL4AgAAAAAAAAAAAAAAAAAAAAD//////4AAAAAAAB////8AAAAAAAAAA8AxQif/AAAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAA////4AAAAAAAAAAcAAQAD/gAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMABAAI/ywAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAA////4AAAAAAAAAADgAAAIf8BAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAB+AABA/4AAAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///4AAAAAAAAAAAAfsgAOMAAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///8AAAAAAAAAAAABCAAAGgAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAP///+AAAAAAAAAAAAAAAAAAgBAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAP///8AAAAAAAAAAAAAACgCAEAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///8AQAAAAAAAAAAAAB+CAAAAAAAQAAAAAAAAAAAAAAAP/////4AAAAAAAAf///+AQAAAAAAAAAAAAD8DAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+AwAAAAAAAAAAAA38DgAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAA////+BwAAAAAAAAAAAD/8HgAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////8PwAAAAAAAAAAAH//XgAABABAAAAAgAAAAAAAAAAAAf////4AAAAAAAA////wPgAAAAAAAAAAAP//3wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAA////gPgAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAAf///8AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgEAAAAAAAAAD////+AAIAAAAAAAAAIAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf////+AAEAAAAAAAAAAAAAAAAAAAAP////AAAAAAAAAP///AfAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAP//+APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAH//+AOAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAD//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA//AAAAAAAAAAAAAAP/////4AAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAA/+AAAAAAAAAAAAAAP/AP//wAAAAAAAAAAAAAAAAAAAAAA//vgAAAAAAAAAAA/4AAAAAAAAAAAAAAP8AG//gAAAAAAAAAAAAAAAAAAAAAA//3AAAAAAAAAAAAQAAAAAAAAAAAAAAAOAAF//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAABAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAgAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAQAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAcAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAADQAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAOAAAAAAAAAAAAAAAAAAF/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAP4AAAAAAL+HgBj/AAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAADf/gAAB//////////AAAAAAAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAAAB////8A////////////mAAAAAAAAAAAAAAAAAAAAAB38AAAAAAAAAAAAAAAGD////4D/////////////4AAAAAAAAAAAAAAAAAAAAAb+AAAAAAAAAAAM/gB//////4//////////////+gAAAAAAAAAAAAAAAAAAAD/8AAAAAAAA7+///////////5////////////////4AAAAAAAAAAAAAAHQABh5+AAAAAAAA//////////////////////////////gAAAAAAAAABgAAAP/+Gl/8AAAAAAAf/////////////////////////////+AAAAAAAAAAiARsAv/////+AAAAAAA//////////////////////////////sAAAAAAAAX////////////wAAAAAAF//////////////////////////////gAAAAAAAX///////////PwAAAAAAf///////////////////////////////gAAAAAD+P///////////8AAAAAAP////////////////////////////////zgAAAAAP///////////fgCAAD8A/////////////////////////////////+AAAAD4B///////////7wwAAD+AB///////////////////////////////+AAAAAAAA////////////wAAA/wAH///////////////////////////////+AAAAAAAP//////////////AAAA/////////////////////////////////+AAAAAAAH//////////////4D/n//////////////////////////////////8AAAAAH//////////////////////////////////////////////////////8A/wAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
 const M=[
- {id:"phoenix",tab:"Phoenix 2.1 and 2.2",label:"Phoenix 2.1 · LEO",cust:"ATMOS",type:"LEO · Reentry",name:"Phoenix 2.1 and 2.2",desc:"Reentry capsules for logistics, biotech and advanced materials.",r:1.28,inc:.95,raan:.35,w:.32,ph:0},
- {id:"prospector",tab:"Prospector I",label:"Prospector I · LEO",cust:"BINAR",type:"LEO → Lunar",name:"Prospector I",desc:"LEO mission as precursor to moon orbiters.",r:1.38,inc:-.45,raan:1.75,w:.26,ph:2},
- {id:"s2m",tab:"START2MOVE",label:"START2MOVE · 2× thrusters",cust:"START2MOVE",type:"Orbit raising",name:"START2MOVE",desc:"Mission of two ISPTech propulsion systems.",r:1.16,inc:.22,raan:-.9,w:.4,ph:4},
- {id:"u1",tab:"Undisclosed satellite",label:"Classified",cust:"Undisclosed",type:"Classified",name:"Undisclosed satellite",desc:"Customer and mission details are under NDA.",r:1.47,inc:1.38,raan:2.5,w:.21,ph:1,cls:1},
- {id:"u2",tab:"Undisclosed satellite",label:"Classified",cust:"Undisclosed",type:"Classified",name:"Undisclosed satellite",desc:"Customer and mission details are under NDA.",r:1.55,inc:-1.12,raan:-2.1,w:.18,ph:3,cls:1}
+ {tab:"Phoenix 2.1 and 2.2",label:"Phoenix 2.1 · LEO",o:0,ph:.35},
+ {tab:"Prospector I",label:"Prospector I · LEO",o:1,ph:.5},
+ {tab:"START2MOVE",label:"START2MOVE",o:0,ph:-.25},
+ {tab:"Undisclosed satellite",label:"Undisclosed satellite",o:1,ph:-.3},
+ {tab:"Undisclosed satellite",label:"Undisclosed satellite",o:0,ph:.05}
 ];
+// two orbits as in the layout: tilted rings, major axes on the diagonals
+const O=[{r:1.62,tilt:.34,rot:-.8},{r:1.62,tilt:.34,rot:.8}];
 const mask=Uint8Array.from(atob(MASK),c=>c.charCodeAt(0));
-const isLand=(la,lo)=>{let r=Math.min(179,Math.floor(90-la)),c=Math.floor(lo+180)%360;const i=r*360+c;return (mask[i>>3]>>(7-(i&7)))&1};
+const isLand=(la,lo)=>{const r=Math.min(179,Math.floor(90-la)),c=Math.floor(lo+180)%360,i=r*360+c;return (mask[i>>3]>>(7-(i&7)))&1};
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),stage=document.getElementById("stage"),tag=document.getElementById("tag");
-let W,H,R,cx,cy,dpr,dots=[];
 const C=Math.cos,S=Math.sin;
-function rotY(p,a){const c=C(a),s=S(a);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]}
-function rotX(p,a){const c=C(a),s=S(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]}
-function build(){
-  const step=Math.max(.9,Math.min(2.2,3.6/(R/dpr*Math.PI/180)));dots=[];
-  for(let la=-90+step/2;la<90;la+=step){const n=Math.max(1,Math.round(360*C(la*Math.PI/180)/step));
-    for(let k=0;k<n;k++){const lo=-180+(k+.5)*360/n,a=la*Math.PI/180,b=lo*Math.PI/180;dots.push(C(a)*S(b),S(a),C(a)*C(b),isLand(la,lo))}}
-  dots=Float32Array.from(dots);
-}
-function resize(){dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth*dpr;H=stage.clientHeight*dpr;cv.width=W;cv.height=H;R=Math.min(W*.3,H*.31);cx=W/2;cy=H/2;build()}
-// camera
-let yaw=-.35,pitch=.32,spin=0,vy=0,drag=null;
-function view(p){return rotX(rotY(p,yaw),pitch)}
-function proj(v){return[cx+v[0]*R,cy-v[1]*R]}
-const vis=v=>v[2]>=0||v[0]*v[0]+v[1]*v[1]>1.0;
-function orbitPt(m,th,r){let p=[C(th)*r,0,-S(th)*r];p=rotX(p,m.inc);p=rotY(p,m.raan);return p}
-// selection
-let sel=0,hov=-1,auto=true,lastSwitch=0;const AUTO=9;
-const tabs=document.getElementById("tabs");
-M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.innerHTML=m.tab+'<i class="bar"></i>';
- b.onmouseenter=()=>hov=i;b.onmouseleave=()=>hov=-1;b.onclick=()=>{auto=false;setSel(i)};tabs.appendChild(b)});
-const info=document.getElementById("info");
-function setSel(i){sel=i;lastSwitch=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j==i));
- info.classList.add("out");setTimeout(()=>{const m=M[i];iK.textContent=String(i+1).padStart(2,"0")+" · "+m.cust;iT.textContent=m.type;iN.textContent=m.name;iD.textContent=m.desc;info.classList.toggle("cls",!!m.cls);info.classList.remove("out")},180)}
-setSel(0);
-// interaction
-let satScr=[];
-cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:0,t:performance.now()};cv.setPointerCapture(e.pointerId);cv.classList.add("drag")});
-cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;
- if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));const ny=drag.yaw+dx*.006;vy=ny-yaw;yaw=ny;pitch=Math.max(-1.1,Math.min(1.1,drag.pitch+dy*.006));return}
- let best=-1,bd=22*dpr;satScr.forEach((s,i)=>{if(!s)return;const d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;best=i}});cvHov=best;cv.classList.toggle("hov",best>=0)});
-let cvHov=-1;
-cv.addEventListener("pointerup",e=>{cv.classList.remove("drag");if(drag&&drag.moved<5&&cvHov>=0){auto=false;setSel(cvHov)}else if(drag&&drag.moved>=5)auto=false;drag=null});
-cv.addEventListener("pointerleave",()=>{cvHov=-1});
-addEventListener("resize",resize);resize();
-// drawing helpers
-const MINT=[111,255,196];
-function dot(x,y,s,col,a){ctx.globalAlpha=a;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,s,0,6.2832);ctx.fill()}
+let W,H,R,cx,cy,dpr,dots;
+function build(){const step=Math.max(.9,Math.min(2.2,3.4/(R/dpr*Math.PI/180)));const a=[];
+ for(let la=-90+step/2;la<90;la+=step){const n=Math.max(1,Math.round(360*C(la*Math.PI/180)/step));
+  for(let k=0;k<n;k++){const lo=-180+(k+.5)*360/n,p=la*Math.PI/180,q=lo*Math.PI/180;a.push(C(p)*S(q),S(p),C(p)*C(q),isLand(la,lo))}}
+ dots=Float32Array.from(a)}
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth*dpr;H=stage.clientHeight*dpr;cv.width=W;cv.height=H;R=Math.min(H*.31,W*.27);cx=W/2;cy=H/2;build()}
+let yaw=-.35,vy=0,spin=0,drag=null;const pitch=.4;
+function orbitPt(o,th){// ring in XZ plane, tilted about X, rotated about Z (screen)
+ let x=C(th)*o.r,y=0,z=S(th)*o.r;const y1=-z*S(o.tilt),z1=z*C(o.tilt);
+ return[x*C(o.rot)-y1*S(o.rot),x*S(o.rot)+y1*C(o.rot),z1]}
+const vis=v=>v[2]>=0||v[0]*v[0]+v[1]*v[1]>1;
 function drawGlobe(){
-  // base glow
-  const g=ctx.createRadialGradient(cx-R*.45,cy-R*.5,R*.05,cx-R*.1,cy-R*.1,R*1.15);
-  g.addColorStop(0,"rgba(120,255,200,.62)");g.addColorStop(.35,"rgba(40,170,120,.38)");g.addColorStop(.75,"rgba(10,60,45,.22)");g.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.fill();
-  const halo=ctx.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.35);halo.addColorStop(0,"rgba(80,255,190,.10)");halo.addColorStop(1,"rgba(80,255,190,0)");
-  ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.35,0,6.2832);ctx.fill();
-  const L=6,paths=[];for(let i=0;i<L*2;i++)paths.push(new Path2D());
-  const cs=C(spin+yaw),ss=S(spin+yaw),cp=C(pitch),sp=S(pitch),base=Math.max(.75,R/(230*dpr))*dpr*.8;
-  for(let i=0;i<dots.length;i+=4){const x0=dots[i],y0=dots[i+1],z0=dots[i+2];
-    const x=x0*cs+z0*ss,z1=-x0*ss+z0*cs,y=y0*cp-z1*sp,z=y0*sp+z1*cp;if(z<0.02)continue;
-    const land=dots[i+3],lv=Math.min(L-1,Math.floor(z*L)),s=base*(land?1:.7)*(.55+.45*z);
-    paths[land*L+lv].rect(cx+x*R-s,cy-y*R-s,s*2,s*2)}
-  for(let t=0;t<2;t++)for(let l=0;l<L;l++){ctx.globalAlpha=t?(.35+.65*(l+1)/L):(.1+.3*(l+1)/L);ctx.fillStyle=t?"#ffffff":"#9effd6";ctx.fill(paths[t*L+l])}
-  ctx.globalAlpha=1;
-}
-function flowAlpha(k,t,speed){return .35+.65*Math.max(0,S(k*.5-t*speed))}
-function drawOrbit(m,i,act,t){
-  const n=Math.round(150*m.r),hl=act?1:.2,ds=(act?1.25:.95)*dpr;
-  for(let k=0;k<n;k++){const th=k/n*6.2832,v=view(orbitPt(m,th,m.r));if(!vis(v))continue;
-    if(m.cls&&act&&((k*7919+Math.floor(t*6))%11<3))continue;
-    const p=proj(v),a=hl*(.35+.65*(v[2]+1)/2);dot(p[0],p[1],ds,m.cls?"#9aa6a1":"#fff",a)}
-}
-function sat(m,i,act,t,th,r,primary){
-  const v=view(orbitPt(m,th,r)),p=proj(v),on=vis(v);
-  if(primary)satScr[i]=on?p:null;if(!on)return;
-  if(m.cls){ctx.globalAlpha=act?.8:.35;ctx.strokeStyle="#aab";ctx.lineWidth=1.2*dpr;const s=4*dpr;ctx.strokeRect(p[0]-s,p[1]-s,s*2,s*2);return}
-  if(act){const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],16*dpr);g.addColorStop(0,"rgba(111,255,196,.7)");g.addColorStop(1,"rgba(111,255,196,0)");ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],16*dpr,0,6.2832);ctx.fill()}
-  dot(p[0],p[1],(act?3.4:2.4)*dpr,act?"#6fffc4":"#fff",act?1:.55);
-}
-function surfRing(n,rho,a){// ring around unit vector n at angular radius rho
-  let t1=Math.abs(n[1])<.9?[0,1,0]:[1,0,0];const d=t1[0]*n[0]+t1[1]*n[1]+t1[2]*n[2];t1=[t1[0]-d*n[0],t1[1]-d*n[1],t1[2]-d*n[2]];const l=Math.hypot(...t1);t1=t1.map(q=>q/l);
-  const t2=[n[1]*t1[2]-n[2]*t1[1],n[2]*t1[0]-n[0]*t1[2],n[0]*t1[1]-n[1]*t1[0]];
-  for(let k=0;k<28;k++){const f=k/28*6.2832,c=C(rho),s=S(rho);const w=[n[0]*c+(t1[0]*C(f)+t2[0]*S(f))*s,n[1]*c+(t1[1]*C(f)+t2[1]*S(f))*s,n[2]*c+(t1[2]*C(f)+t2[2]*S(f))*s];
-    const v=view(w);if(v[2]<0)continue;const p=proj(v);dot(p[0],p[1],1.3*dpr,"#6fffc4",a*v[2])}
-}
-// mission-specific effects
-const FX={
- phoenix(m,i,act,t){const th0=m.ph+t*m.w;
-   [0,Math.PI].forEach((off,j)=>{
-     if(act){const T=5.5,cyc=Math.floor((t+j*2.75)/T),s=((t+j*2.75)%T)/T,start=m.ph+(cyc*T-j*2.75)*m.w+off,span=1.5;
-       const pts=40;for(let k=0;k<=pts;k++){const q=k/pts,rr=m.r-(m.r-1)*q*q,v=view(orbitPt(m,start+span*q,rr));if(!vis(v))continue;const p=proj(v);dot(p[0],p[1],1.1*dpr,"#6fffc4",(q<=s?.9:.25)*(.5+.5*(v[2]+1)/2))}
-       if(s<.8){const q=s/.8,rr=m.r-(m.r-1)*q*q,v=view(orbitPt(m,start+span*q,rr));if(vis(v)){const p=proj(v);dot(p[0],p[1],2.6*dpr,"#fff",1);for(let k=1;k<6;k++){const q2=Math.max(0,q-k*.02),v2=view(orbitPt(m,start+span*q2,m.r-(m.r-1)*q2*q2));if(vis(v2)){const p2=proj(v2);dot(p2[0],p2[1],(2.2-k*.3)*dpr,"#ffb27a",.7-k*.12)}}}}
-       else{const q=(s-.8)/.2,land=orbitPt(m,start+span,1);surfRing(land,.02+q*.16,1-q);surfRing(land,.01+q*.08,(1-q)*.8)}}
-     sat(m,i,act,t,th0+off,m.r,j==0)})},
- prospector(m,i,act,t){const th=m.ph+t*m.w;
-   if(act){const mv=[2.05*(W/H>1.3?1:.6),1.05,.2],mp=proj(mv),mr=R*.13;
-     // moon
-     for(let la=-80;la<=80;la+=14)for(let lo=0;lo<360;lo+=14){const a=la*Math.PI/180,b=(lo+t*8)*Math.PI/180,z=C(a)*C(b);if(z<0)continue;dot(mp[0]+C(a)*S(b)*mr,mp[1]-S(a)*mr,.9*dpr,"#dfe",.25+.6*z)}
-     // transfer arc
-     const dep=view(orbitPt(m,2.3,m.r)),ctrl=[dep[0]*1.6+.6,dep[1]*1.2+1.4,dep[2]+.6],N=70;
-     for(let k=0;k<=N;k++){const q=k/N,a=(1-q)*(1-q),b=2*(1-q)*q,c=q*q,v=[a*dep[0]+b*ctrl[0]+c*mv[0],a*dep[1]+b*ctrl[1]+c*mv[1],a*dep[2]+b*ctrl[2]+c*mv[2]];if(!vis(v))continue;const p=proj(v);dot(p[0],p[1],1.1*dpr,"#6fffc4",.4+.6*Math.max(0,S(k*.35-t*4))**4)}
-     const lp=proj(mv);ctx.globalAlpha=.6;ctx.fillStyle="#6fffc4";ctx.font=`${10*dpr}px "JetBrains Mono",monospace`;ctx.fillText("MOON ORBIT · NEXT",lp[0]-mr,lp[1]+mr+16*dpr)}
-   sat(m,i,act,t,th,m.r,true)},
- s2m(m,i,act,t){const T=12,s=(t%T)/T,r0=m.r-.08,r1=m.r+.16,turns=2.5*6.2832,th0=m.ph;
-   if(act){const N=260;for(let k=0;k<=N;k++){const q=k/N,v=view(orbitPt(m,th0+turns*q,r0+(r1-r0)*q));if(!vis(v))continue;const p=proj(v);dot(p[0],p[1],1*dpr,"#6fffc4",(q<=s?.75:.15)*(.5+.5*(v[2]+1)/2))}
-     for(let k=1;k<10;k++){const q=Math.max(0,s-k*.004),v=view(orbitPt(m,th0+turns*q,r0+(r1-r0)*q));if(!vis(v))continue;const p=proj(v);const jj=(k%2?1:-1)*1.5*dpr;dot(p[0]+jj,p[1]-jj,(2-k*.15)*dpr,"#ffb27a",.8-k*.08)}
-     sat(m,i,act,t,th0+turns*s,r0+(r1-r0)*s,true)}
-   else sat(m,i,act,t,m.ph+t*m.w,m.r,true)},
- u1(m,i,act,t){sat(m,i,act,t,m.ph+t*m.w,m.r,true)},
- u2(m,i,act,t){sat(m,i,act,t,m.ph+t*m.w,m.r,true)}
-};
-let t0=performance.now()/1e3,prev=t0;
-function frame(){const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;const t=now-t0;
-  spin+=dt*.06;if(!drag){yaw+=vy;vy*=.92}
-  if(auto&&now-lastSwitch>AUTO)setSel((sel+1)%M.length);
-  [...tabs.children].forEach((b,j)=>b.firstElementChild.style.width=(auto&&j==sel?Math.min(1,(now-lastSwitch)/AUTO)*100:0)+"%");
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
-  const act=hov>=0?hov:cvHov>=0?cvHov:sel;
-  // back orbit pass is handled by occlusion test; draw globe first then orbits
-  drawGlobe();
-  M.forEach((m,i)=>{if(i!==act)drawOrbit(m,i,false,t)});
-  M.forEach((m,i)=>{if(i!==act)FX[m.id](m,i,false,t)});
-  drawOrbit(M[act],act,true,t);FX[M[act].id](M[act],act,true,t);
-  ctx.globalAlpha=1;
-  const s=satScr[act];
-  if(s){tag.style.opacity=1;const fl=s[0]/dpr>stage.clientWidth-200;tag.style.transform=`translate(${s[0]/dpr+(fl?-14:14)}px,${s[1]/dpr}px) translate(${fl?-100:0}%,-50%)`;tag.textContent=M[act].label;tag.classList.toggle("cls",!!M[act].cls)}else tag.style.opacity=0;
-  requestAnimationFrame(frame)}
+ const g=ctx.createRadialGradient(cx-R*.45,cy-R*.55,0,cx-R*.15,cy-R*.2,R*1.2);
+ g.addColorStop(0,"rgba(110,240,190,.85)");g.addColorStop(.4,"rgba(40,150,105,.55)");g.addColorStop(.8,"rgba(8,40,30,.35)");g.addColorStop(1,"rgba(0,0,0,0)");
+ ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.fill();
+ const L=6,P=[];for(let i=0;i<L*2;i++)P.push(new Path2D());
+ const a=spin+yaw,cs=C(a),ss=S(a),cp=C(pitch*.5),sp=S(pitch*.5),base=Math.max(.7,R/(195*dpr))*dpr*.7;
+ for(let i=0;i<dots.length;i+=4){const x0=dots[i],y0=dots[i+1],z0=dots[i+2];
+  const x=x0*cs+z0*ss,z1=-x0*ss+z0*cs,y=y0*cp-z1*sp,z=y0*sp+z1*cp;if(z<.02)continue;
+  const land=dots[i+3],lv=Math.min(L-1,Math.floor(z*L)),s=base*(land?1:.75)*(.6+.4*z);
+  P[land*L+lv].rect(cx+x*R-s,cy-y*R-s,s*2,s*2)}
+ for(let t=0;t<2;t++)for(let l=0;l<L;l++){ctx.globalAlpha=t?(.45+.55*(l+1)/L):(.08+.25*(l+1)/L);ctx.fillStyle="#fff";ctx.fill(P[t*L+l])}
+ ctx.globalAlpha=1}
+function drawOrbit(o,act){const n=Math.round(o.r*R*6.2832/(6.5*dpr)),s=1.25*dpr;ctx.fillStyle="#fff";
+ for(let k=0;k<n;k++){const v=orbitPt(o,k/n*6.2832);if(!vis(v))continue;
+  ctx.globalAlpha=(act?1:.75)*(.2+.8*(v[2]/o.r+1)/2);ctx.beginPath();ctx.arc(cx+v[0]*R,cy-v[1]*R,s,0,6.2832);ctx.fill()}}
+let sel=0,hov=-1,auto=true,last=0,th0=0;const AUTO=8;
+const tabs=document.getElementById("tabs");
+M.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.textContent=m.tab;
+ b.onmouseenter=()=>hov=i;b.onmouseleave=()=>hov=-1;b.onclick=()=>{auto=false;setSel(i)};tabs.appendChild(b)});
+function setSel(i){sel=i;last=performance.now()/1e3;[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j==i))}
+setSel(0);
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,yaw};cv.setPointerCapture(e.pointerId);cv.classList.add("drag")});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const ny=drag.yaw+(e.clientX-drag.x)*.006;vy=ny-yaw;yaw=ny});
+cv.addEventListener("pointerup",()=>{drag=null;cv.classList.remove("drag")});
+addEventListener("resize",resize);resize();
+let prev=performance.now()/1e3;
+function frame(){const now=performance.now()/1e3,dt=Math.min(.05,now-prev);prev=now;
+ spin+=dt*.05;if(!drag){yaw+=vy;vy*=.92}
+ if(auto&&now-last>AUTO)setSel((sel+1)%M.length);
+ const a=hov>=0?hov:sel,m=M[a],o=O[m.o];
+ ctx.clearRect(0,0,W,H);drawGlobe();O.forEach(q=>drawOrbit(q,q===o));
+ // satellite drifts slowly along the front arc of its orbit
+ const th=Math.PI*.5+m.ph+.25*S(now*.15),v=orbitPt(o,th);
+ tag.textContent=m.label;tag.style.opacity=vis(v)?1:0;
+ tag.style.transform=`translate(${(cx+v[0]*R)/dpr}px,${(cy-v[1]*R)/dpr}px) translate(-50%,-50%)`;
+ requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
 </body>
